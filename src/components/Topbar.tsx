@@ -3,13 +3,12 @@ import { Download, Upload } from "lucide-react";
 import { useApp } from "../store";
 import { useAuth } from "../auth";
 
-const viewLabels: Record<string, string> = {
-  write: "Akte schreiben",
-  templates: "Vorlagen bearbeiten",
-  drafts: "Entwürfe",
-  users: "Admin",
-  telegramlists: "Telegrammlisten",
-  aktenhilfe: "Deputy Aktenhilfe",
+const channels: Record<string, { name: string; desc: string }> = {
+  write: { name: "akte-schreiben", desc: "Akten aus Vorlagen erstellen" },
+  templates: { name: "vorlagen", desc: "Vorlagen bearbeiten" },
+  users: { name: "admin", desc: "Nutzer verwalten" },
+  telegramlists: { name: "telegrammlisten", desc: "Listen führen und teilen" },
+  aktenhilfe: { name: "aktenhilfe", desc: "Fall beschreiben, Akte als Discord-Text erhalten" },
 };
 
 export default function Topbar() {
@@ -35,7 +34,11 @@ export default function Topbar() {
   return (
     <header className="topbar">
       <div className="topbar-left">
-        <span className="topbar-title">{viewLabels[activeView] ?? "Deputy Hilfe"}</span>
+        <span className="topbar-title">
+          <span className="topbar-hash">#</span>
+          {channels[activeView]?.name ?? "deputy-hilfe"}
+        </span>
+        {channels[activeView] && <span className="topbar-desc">{channels[activeView].desc}</span>}
       </div>
       <div className="topbar-right">
         {isTemplateManager && (

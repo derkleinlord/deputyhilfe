@@ -1,13 +1,13 @@
-import { FileText, BookTemplate, Shield, LogOut, Users, LogIn, Send, Bot } from "lucide-react";
+import { Hash, Shield, LogOut, LogIn } from "lucide-react";
 import { useApp } from "../store";
 import { useAuth } from "../auth";
 import type { ViewType } from "../types";
 
-const navItems: { view: ViewType; label: string; icon: typeof FileText; auth: boolean }[] = [
-  { view: "write", label: "Akte schreiben", icon: FileText, auth: false },
-  { view: "templates", label: "Vorlagen", icon: BookTemplate, auth: true },
-  { view: "aktenhilfe", label: "Aktenhilfe", icon: Bot, auth: true },
-  { view: "telegramlists", label: "Telegrammlisten", icon: Send, auth: true },
+const navItems: { view: ViewType; label: string; auth: boolean }[] = [
+  { view: "write", label: "akte-schreiben", auth: false },
+  { view: "templates", label: "vorlagen", auth: true },
+  { view: "aktenhilfe", label: "aktenhilfe", auth: true },
+  { view: "telegramlists", label: "telegrammlisten", auth: true },
 ];
 
 export default function Sidebar() {
@@ -25,7 +25,7 @@ export default function Sidebar() {
         </div>
       </div>
       <nav className="sidebar-nav">
-        {navItems.map(({ view, label, icon: Icon, auth }) => (
+        {navItems.map(({ view, label, auth }) => (
           (!auth || user) && (
             <button
               key={view}
@@ -33,7 +33,7 @@ export default function Sidebar() {
               className={`sidebar-nav-item${activeView === view ? " active" : ""}`}
               onClick={() => setView(view)}
             >
-              <Icon className="sidebar-nav-icon" size={18} />
+              <Hash className="sidebar-nav-icon" size={18} />
               <span>{label}</span>
             </button>
           )
@@ -44,8 +44,8 @@ export default function Sidebar() {
             className={`sidebar-nav-item${activeView === "users" ? " active" : ""}`}
             onClick={() => setView("users")}
           >
-            <Users className="sidebar-nav-icon" size={18} />
-            <span>Admin</span>
+            <Hash className="sidebar-nav-icon" size={18} />
+            <span>admin</span>
           </button>
         )}
       </nav>

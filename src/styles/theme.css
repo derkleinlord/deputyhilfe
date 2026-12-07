@@ -1,31 +1,32 @@
 :root {
-  --bg-primary: #080c18;
-  --bg-secondary: #0d1324;
-  --bg-surface: #141d33;
-  --bg-surface-hover: #1a2540;
-  --bg-elevated: #1a2540;
-  --bg-input: #0a1022;
-  --text-primary: #e2e7f0;
-  --text-secondary: #b0b9cc;
-  --text-muted: #6b7a99;
+  --bg-primary: #313338;
+  --bg-secondary: #2b2d31;
+  --bg-surface: #383a40;
+  --bg-surface-hover: #404249;
+  --bg-elevated: #404249;
+  --bg-input: #1e1f22;
+  --text-primary: #dbdee1;
+  --text-secondary: #b5bac1;
+  --text-muted: #949ba4;
   --accent: #d4a853;
   --accent-hover: #c99a3e;
   --accent-dim: rgba(212, 168, 83, 0.12);
   --accent-border: rgba(212, 168, 83, 0.3);
-  --border: #242f47;
-  --border-light: #1e2940;
-  --danger: #dc4444;
+  --border: #1e1f22;
+  --border-light: #3f4147;
+  --danger: #f23f42;
   --danger-dim: rgba(220, 68, 68, 0.12);
   --danger-border: rgba(220, 68, 68, 0.35);
-  --success: #3eb87b;
+  --success: #23a559;
   --radius: 8px;
   --radius-sm: 6px;
   --radius-xs: 4px;
-  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-sans: "gg sans", "Noto Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, serif;
   --font-mono: "Consolas", "Cascadia Mono", "Courier New", monospace;
   --sidebar-width: 240px;
-  --topbar-height: 52px;
+  --channel-hover: rgba(78, 80, 88, 0.6);
+  --topbar-height: 48px;
   --transition: 150ms ease;
 }
 
@@ -63,4 +64,16 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

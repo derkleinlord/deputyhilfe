@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Copy, Check, Send, RotateCcw } from "lucide-react";
+import { Copy, Check, Send, RotateCcw, Shield } from "lucide-react";
+import { useAuth } from "../auth";
+import { renderDiscordMarkdown } from "./discordMarkdown";
 import { aktenhilfeApi } from "../api";
 import type { AktenhilfeBlock, ChatMessage } from "../types";
 
@@ -41,6 +43,7 @@ function splitReply(reply: string): Part[] {
 
 function CodeCard({ block }: { block: AktenhilfeBlock }) {
   const [copied, setCopied] = useState(false);
+  const [preview, setPreview] = useState(false);
   const over = block.length > BLOCK_LIMIT;
 
   const copy = async () => {
@@ -59,30 +62,46 @@ function CodeCard({ block }: { block: AktenhilfeBlock }) {
         <span className={over ? "ah-count ah-count-over" : "ah-count"}>
           {block.length} / {BLOCK_LIMIT} Zeichen
         </span>
+        <div className="preview-toggle" role="group" aria-label="Ansicht">
+          <button type="button" aria-pressed={!preview} onClick={() => setPreview(false)}>Rohtext</button>
+          <button type="button" aria-pressed={preview} onClick={() => setPreview(true)}>Vorschau</button>
+        </div>
         <button type="button" className="btn btn-secondary btn-xs" onClick={copy}>
           {copied ? <Check size={14} /> : <Copy size={14} />}
           {copied ? "Kopiert" : "Kopieren"}
         </button>
       </div>
-      <pre>{block.text}</pre>
+      {preview ? (
+        <div className="case-output ah-preview">{renderDiscordMarkdown(block.text)}</div>
+      ) : (
+        <pre>{block.text}</pre>
+      )}
     </div>
   );
 }
 
-function Message({ entry }: { entry: Entry }) {
-  if (entry.role === "user") {
-    return <div className="ah-msg ah-user">{entry.content}</div>;
-  }
+function Message({ entry, username }: { entry: Entry; username: string }) {
+  const isUser = entry.role === "user";
   const blocks = entry.blocks ?? [];
   return (
-    <div className="ah-msg ah-assistant">
-      {splitReply(entry.content).map((p, i) =>
-        p.type === "text" ? (
-          <p key={i}>{p.text}</p>
-        ) : blocks[p.index] ? (
-          <CodeCard key={i} block={blocks[p.index]} />
-        ) : null
-      )}
+    <div className="ah-msg">
+      <div className={isUser ? "ah-avatar" : "ah-avatar ah-avatar-bot"} aria-hidden="true">
+        {isUser ? username.slice(0, 1).toUpperCase() : <Shield size={18} />}
+      </div>
+      <div className="ah-body">
+        <div className="ah-author">{isUser ? username : "Aktenhilfe"}</div>
+        {isUser ? (
+          <div className="ah-text">{entry.content}</div>
+        ) : (
+          splitReply(entry.content).map((p, i) =>
+            p.type === "text" ? (
+              <div key={i} className="ah-text">{p.text}</div>
+            ) : blocks[p.index] ? (
+              <CodeCard key={i} block={blocks[p.index]} />
+            ) : null
+          )
+        )}
+      </div>
     </div>
   );
 }
@@ -92,6 +111,8 @@ export default function AktenhilfePage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { user } = useAuth();
+  const username = user?.username ?? "Du";
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -149,19 +170,21 @@ export default function AktenhilfePage() {
             Pflichtangaben nach und liefert die Akte in kopierbaren Discord-Blöcken.
           </p>
         )}
-        {entries.map((e, i) => <Message key={i} entry={e} />)}
-        {loading && <div className="ah-msg ah-assistant ah-loading">Aktenhilfe schreibt…</div>}
+        {entries.map((e, i) => <Message key={i} entry={e} username={username} />)}
+        {loading && <div className="ah-typing" role="status">Aktenhilfe schreibt…</div>}
         {error && <div className="ah-error">{error}</div>}
         <div ref={endRef} />
       </div>
 
       <form
-        className="ah-input field"
+        className="ah-input"
         onSubmit={(e) => { e.preventDefault(); send(input); }}
       >
         <textarea
+          rows={1}
+          aria-label="Nachricht an die Aktenhilfe"
           value={input}
-          placeholder="Fall beschreiben… (Strg+Enter zum Senden)"
+          placeholder="Nachricht an #aktenhilfe (Strg+Enter zum Senden)"
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
