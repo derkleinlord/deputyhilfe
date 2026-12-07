@@ -70,3 +70,7 @@ export async function getMeApi(): Promise<{ user: { userId: number; username: st
 export async function proofreadApi(text: string): Promise<import("./types").ProofreadResponse> {
   return api.post("/api/ai/proofread", { text });
 }
+
+export async function aktenhilfeApi(messages: import("./types").ChatMessage[]): Promise<import("./types").AktenhilfeResponse> {
+  return api.post("/api/ai/aktenhilfe", { messages });
+}
