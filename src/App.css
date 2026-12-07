@@ -1737,3 +1737,120 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============ AKTENHILFE ============ */
+
+.ah-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ah-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ah-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ah-chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.ah-hint {
+  color: var(--text-muted);
+}
+
+.ah-msg {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ah-user {
+  align-self: flex-end;
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+}
+
+.ah-assistant {
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ah-loading {
+  color: var(--text-muted);
+}
+
+.ah-code {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.ah-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ah-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ah-count-over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.ah-code pre {
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ah-error {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--danger-dim);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+}
+
+.ah-input {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.ah-input textarea {
+  flex: 1;
+  min-height: 60px;
+}

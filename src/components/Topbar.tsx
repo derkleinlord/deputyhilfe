@@ -9,6 +9,7 @@ const viewLabels: Record<string, string> = {
   drafts: "Entwürfe",
   users: "Admin",
   telegramlists: "Telegrammlisten",
+  aktenhilfe: "Deputy Aktenhilfe",
 };
 
 export default function Topbar() {

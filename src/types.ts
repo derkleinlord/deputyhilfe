@@ -52,7 +52,7 @@ export interface ModuleValue {
   Rows: Record<string, string>;
 }
 
-export type ViewType = "write" | "templates" | "users" | "telegramlists";
+export type ViewType = "write" | "templates" | "users" | "telegramlists" | "aktenhilfe";
 
 export type UserRole = "admin" | "template_manager" | "user";
 
@@ -154,4 +154,20 @@ export interface TelegramGroupMember {
 export interface TelegramUserBrief {
   id: number;
   username: string;
+}
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface AktenhilfeBlock {
+  text: string;
+  length: number;
+}
+
+export interface AktenhilfeResponse {
+  reply: string;
+  blocks: AktenhilfeBlock[];
+  overLimit: boolean;
 }
