@@ -2,19 +2,12 @@ import { useRef } from "react";
 import { Download, Upload } from "lucide-react";
 import { useApp } from "../store";
 import { useAuth } from "../auth";
-
-const viewLabels: Record<string, string> = {
-  write: "Akte schreiben",
-  templates: "Vorlagen bearbeiten",
-  drafts: "Entwürfe",
-  users: "Admin",
-  telegramlists: "Telegrammlisten",
-  aktenhilfe: "Deputy Aktenhilfe",
-};
+import { channels } from "../channels";
 
 export default function Topbar() {
   const { activeView, exportData, importData } = useApp();
   const { isTemplateManager } = useAuth();
+  const channel = channels.find((c) => c.view === activeView);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImport = () => {
@@ -35,7 +28,11 @@ export default function Topbar() {
   return (
     <header className="topbar">
       <div className="topbar-left">
-        <span className="topbar-title">{viewLabels[activeView] ?? "Deputy Hilfe"}</span>
+        <span className="topbar-title">
+          <span className="topbar-hash">#</span>
+          {channel?.name ?? "deputy-hilfe"}
+        </span>
+        {channel && <span className="topbar-desc">{channel.desc}</span>}
       </div>
       <div className="topbar-right">
         {isTemplateManager && (
