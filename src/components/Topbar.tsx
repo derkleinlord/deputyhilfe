@@ -7,8 +7,6 @@ const channels: Record<string, { name: string; desc: string }> = {
   write: { name: "akte-schreiben", desc: "Akten aus Vorlagen erstellen" },
   templates: { name: "vorlagen", desc: "Vorlagen bearbeiten" },
   users: { name: "admin", desc: "Nutzer verwalten" },
-  telegramlists: { name: "telegrammlisten", desc: "Listen führen und teilen" },
-  aktenhilfe: { name: "aktenhilfe", desc: "Fall beschreiben, Akte als Discord-Text erhalten" },
 };
 
 export default function Topbar() {

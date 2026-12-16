@@ -66,11 +66,3 @@ export async function logoutApi(): Promise<void> {
 export async function getMeApi(): Promise<{ user: { userId: number; username: string; role: string } }> {
   return api.get("/api/auth/me");
 }
-
-export async function proofreadApi(text: string): Promise<import("./types").ProofreadResponse> {
-  return api.post("/api/ai/proofread", { text });
-}
-
-export async function aktenhilfeApi(messages: import("./types").ChatMessage[]): Promise<import("./types").AktenhilfeResponse> {
-  return api.post("/api/ai/aktenhilfe", { messages });
-}

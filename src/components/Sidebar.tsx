@@ -6,8 +6,6 @@ import type { ViewType } from "../types";
 const navItems: { view: ViewType; label: string; auth: boolean }[] = [
   { view: "write", label: "akte-schreiben", auth: false },
   { view: "templates", label: "vorlagen", auth: true },
-  { view: "aktenhilfe", label: "aktenhilfe", auth: true },
-  { view: "telegramlists", label: "telegrammlisten", auth: true },
 ];
 
 export default function Sidebar() {

@@ -52,7 +52,7 @@ export interface ModuleValue {
   Rows: Record<string, string>;
 }
 
-export type ViewType = "write" | "templates" | "users" | "telegramlists" | "aktenhilfe";
+export type ViewType = "write" | "templates" | "users";
 
 export type UserRole = "admin" | "template_manager" | "user";
 
@@ -88,18 +88,6 @@ export interface ApiTemplate {
   modules: ApiModule[];
 }
 
-export interface ProofreadSuggestion {
-  original: string;
-  replacement: string;
-  category: "Rechtschreibung" | "Grammatik" | "Zeichensetzung" | "Stil";
-  reason: string;
-  confidence: "safe" | "review";
-}
-
-export interface ProofreadResponse {
-  suggestions: ProofreadSuggestion[];
-}
-
 export interface ApiModule {
   id: number;
   template_id: number;
@@ -110,64 +98,4 @@ export interface ApiModule {
   show_heading: number;
   rows_json: string | null;
   position: number;
-}
-
-export interface TelegramList {
-  id: number;
-  name: string;
-  owner_id: number;
-  owner_name: string;
-  access_type: "owner" | "shared_with_me" | "shared_with_group" | "public";
-  created_at: string;
-  updated_at: string;
-}
-
-export interface TelegramEntry {
-  id: number;
-  list_id: number;
-  name: string;
-  tg_number: string;
-  company: string | null;
-  note: string | null;
-  sort_order: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface TelegramShare {
-  id: number;
-  list_id: number;
-  shared_with_user_id: number | null;
-  shared_with_username: string | null;
-  group_name: string | null;
-  shared_with_all: number;
-  created_at: string;
-}
-
-export interface TelegramGroupMember {
-  id: number;
-  group_name: string;
-  user_id: number;
-  created_at: string;
-}
-
-export interface TelegramUserBrief {
-  id: number;
-  username: string;
-}
-
-export interface ChatMessage {
-  role: "user" | "assistant";
-  content: string;
-}
-
-export interface AktenhilfeBlock {
-  text: string;
-  length: number;
-}
-
-export interface AktenhilfeResponse {
-  reply: string;
-  blocks: AktenhilfeBlock[];
-  overLimit: boolean;
 }
