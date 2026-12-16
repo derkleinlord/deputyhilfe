@@ -1,12 +1,7 @@
 import { Hash, Shield, LogOut, LogIn } from "lucide-react";
 import { useApp } from "../store";
 import { useAuth } from "../auth";
-import type { ViewType } from "../types";
-
-const navItems: { view: ViewType; label: string; auth: boolean }[] = [
-  { view: "write", label: "akte-schreiben", auth: false },
-  { view: "templates", label: "vorlagen", auth: true },
-];
+import { channels } from "../channels";
 
 export default function Sidebar() {
   const { activeView, setView } = useApp();
@@ -23,8 +18,8 @@ export default function Sidebar() {
         </div>
       </div>
       <nav className="sidebar-nav">
-        {navItems.map(({ view, label, auth }) => (
-          (!auth || user) && (
+        {channels.map(({ view, name, auth, adminOnly }) => (
+          (!auth || user) && (!adminOnly || isAdmin) && (
             <button
               key={view}
               type="button"
@@ -32,20 +27,10 @@ export default function Sidebar() {
               onClick={() => setView(view)}
             >
               <Hash className="sidebar-nav-icon" size={18} />
-              <span>{label}</span>
+              <span>{name}</span>
             </button>
           )
         ))}
-        {isAdmin && (
-          <button
-            type="button"
-            className={`sidebar-nav-item${activeView === "users" ? " active" : ""}`}
-            onClick={() => setView("users")}
-          >
-            <Hash className="sidebar-nav-icon" size={18} />
-            <span>admin</span>
-          </button>
-        )}
       </nav>
       <div className="sidebar-user">
         {user ? (

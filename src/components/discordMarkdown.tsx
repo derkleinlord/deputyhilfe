@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 const INLINE = /(\*\*\*.+?\*\*\*|__\*\*.+?\*\*__|\*\*__.+?__\*\*|\*\*.+?\*\*|__.+?__|\*[^*\s][^*]*?\*)/;
 
 /** Rendert Discord-Inline-Formatierung (fett, unterstrichen, kursiv). */
-export function renderInline(text: string): ReactNode[] {
+function renderInline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
     if (!part) return null;
     let m = part.match(/^__\*\*(.+)\*\*__$/) ?? part.match(/^\*\*__(.+)__\*\*$/);
@@ -18,6 +18,13 @@ export function renderInline(text: string): ReactNode[] {
     if (m) return <em key={i}>{m[1]}</em>;
     return part;
   });
+}
+
+/** Text eines Listeneintrags ("- x" oder "-x"), sonst null. */
+function bulletText(l: string): string | null {
+  if (l.startsWith("- ")) return l.slice(2);
+  if (l.startsWith("-") && !l.startsWith("--")) return l.slice(1);
+  return null;
 }
 
 /** Rendert Akten-Text so, wie Discord ihn anzeigt. */
@@ -63,17 +70,10 @@ export function renderDiscordMarkdown(text: string): ReactNode[] {
       continue;
     }
 
-    if (line.startsWith("- ") || (line.startsWith("-") && !line.startsWith("--"))) {
+    if (bulletText(line) !== null) {
       const items: string[] = [];
-      while (i < lines.length) {
-        const l = lines[i];
-        if (l.startsWith("- ")) {
-          items.push(l.slice(2));
-        } else if (l.startsWith("-") && !l.startsWith("--")) {
-          items.push(l.slice(1));
-        } else {
-          break;
-        }
+      for (let b = bulletText(lines[i]); b !== null; b = i < lines.length ? bulletText(lines[i]) : null) {
+        items.push(b);
         i++;
       }
       i--;

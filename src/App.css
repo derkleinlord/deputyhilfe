@@ -40,7 +40,7 @@
   height: var(--topbar-height);
   padding: 0 16px;
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-header);
 }
 
 .sidebar-brand-icon {
@@ -101,7 +101,7 @@
 
 .sidebar-nav-item.active {
   background: var(--bg-surface-hover);
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .sidebar-nav-item.active .sidebar-nav-icon {
@@ -125,7 +125,7 @@
   padding: 0 24px;
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-header);
   flex-shrink: 0;
 }
 
@@ -138,7 +138,7 @@
 .topbar-title {
   font-size: 15px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .topbar-hash {
@@ -516,7 +516,7 @@
 
 .preview-toggle button[aria-pressed="true"] {
   background: var(--bg-surface-hover);
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .preview-actions {
@@ -546,10 +546,6 @@
   margin-top: 10px;
 }
 
-.case-output u {
-  text-decoration: underline;
-}
-
 .case-output ul {
   margin: 0;
   padding-left: 24px;
@@ -568,18 +564,14 @@
 
 .case-output strong {
   font-weight: 700;
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .case-output blockquote {
   margin: 2px 0;
   padding: 0 8px 0 12px;
-  border-left: 4px solid #4e5058;
+  border-left: 4px solid var(--quote-bar);
   border-radius: 2px;
-}
-
-.case-output em {
-  font-style: italic;
 }
 
 .case-output.case-raw {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Copy, FileDown } from "lucide-react";
 import { useApp } from "../store";
 import { renderDiscordMarkdown } from "./discordMarkdown";
@@ -7,6 +7,7 @@ export default function CasePreview() {
   const { getPreviewText, copyOutput, downloadOutput } = useApp();
   const previewText = getPreviewText();
   const [raw, setRaw] = useState(false);
+  const rendered = useMemo(() => renderDiscordMarkdown(previewText), [previewText]);
 
   return (
     <div className="case-preview-panel">
@@ -29,7 +30,7 @@ export default function CasePreview() {
           </div>
         </div>
         <div className={raw ? "case-output case-raw" : "case-output"}>
-          {raw ? previewText : renderDiscordMarkdown(previewText)}
+          {raw ? previewText : rendered}
         </div>
       </div>
     </div>
