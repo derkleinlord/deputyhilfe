@@ -1,7 +1,19 @@
-import { Hash, Shield, LogOut, LogIn } from "lucide-react";
+import { FileText, LayoutTemplate, ShieldCheck, Shield, LogOut, LogIn, type LucideIcon } from "lucide-react";
 import { useApp } from "../store";
 import { useAuth } from "../auth";
 import { channels } from "../channels";
+import type { ViewType } from "../types";
+
+const icons: Record<ViewType, LucideIcon> = {
+  write: FileText,
+  templates: LayoutTemplate,
+  users: ShieldCheck,
+};
+
+function NavIcon({ view }: { view: ViewType }) {
+  const Icon = icons[view];
+  return <Icon className="sidebar-nav-icon" size={18} />;
+}
 
 export default function Sidebar() {
   const { activeView, setView } = useApp();
@@ -15,6 +27,7 @@ export default function Sidebar() {
         </div>
         <div className="sidebar-brand-text">
           <span className="sidebar-brand-title">Deputy Hilfe</span>
+          <span className="sidebar-brand-subtitle">Aktensystem</span>
         </div>
       </div>
       <nav className="sidebar-nav">
@@ -26,7 +39,7 @@ export default function Sidebar() {
               className={`sidebar-nav-item${activeView === view ? " active" : ""}`}
               onClick={() => setView(view)}
             >
-              <Hash className="sidebar-nav-icon" size={18} />
+              <NavIcon view={view} />
               <span>{name}</span>
             </button>
           )

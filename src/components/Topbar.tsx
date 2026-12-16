@@ -28,11 +28,9 @@ export default function Topbar() {
   return (
     <header className="topbar">
       <div className="topbar-left">
-        <span className="topbar-title">
-          <span className="topbar-hash">#</span>
-          {channel?.name ?? "deputy-hilfe"}
-        </span>
-        {channel && <span className="topbar-desc">{channel.desc}</span>}
+        <span className="topbar-section">DEPUTY</span>
+        <span className="topbar-separator" />
+        <span className="topbar-title">{channel?.name ?? "Deputy Hilfe"}</span>
       </div>
       <div className="topbar-right">
         {isTemplateManager && (
